@@ -17,9 +17,9 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 14
-          cache: npm
-      - run: npm ci
-      - run: npm run build
+          cache: yarn
+      - run: yarn install --frozen-lockfile
+      - run: yarn build
         env:
           CI: false
           REACT_APP_BOOKS_API: ${{ secrets.REACT_APP_BOOKS_API }}
