@@ -3,12 +3,12 @@ export const dataFilter = [
     id: 1,
     title:'nuove uscite',
     url: 'newest',
-    filter: 'subject:fiction&filter=ebooks&langRestrict=it&printType=BOOKS&orderBy=newest'
+    filter: 'romanzo&langRestrict=it&printType=books&orderBy=newest'
   },
   {
     id: 2,
-    title: 'i più venduti',
+    title: 'i più popolari',
     url: 'best-sellers',
-    filter: 'subject:fiction&filter=paid-ebooks&langRestrict=it&orderBy=relevance'
+    filter: 'romanzo&langRestrict=it&printType=books&orderBy=relevance'
   }
 ]

@@ -9,7 +9,7 @@ import DetailCard from '../components/cardComponents/detailCard';
 import Loading from '../components/articleComponent/loading';
 
 const Book = () => {
-  const {bookData,setBookData,setIsSidebarOpen} = useGlobalContext();
+  const {apiKey,bookData,setBookData,setIsSidebarOpen} = useGlobalContext();
   const { id } = useParams()
   const [loading, setLoading] = useState(true)
 
@@ -17,14 +17,14 @@ const Book = () => {
     setIsSidebarOpen(false);
     setLoading(true);
     try{
-      const response = await axios.get(`https://www.googleapis.com/books/v1/volumes/${id}`);
+      const response = await axios.get(`https://www.googleapis.com/books/v1/volumes/${id}?key=${apiKey}`);
       setBookData(response.data);
       setLoading(false);
     }catch (error) {
       console.log(error)
       setLoading(false)
     }
-  },[id, setBookData,setIsSidebarOpen])
+  },[id,apiKey,setBookData,setIsSidebarOpen])
 
   useEffect(()=>{
     getBookData()

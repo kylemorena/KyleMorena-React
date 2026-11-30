@@ -8,9 +8,11 @@ import { dataFilter } from '../common/dataFilter';
 import NavBar from '../components/navBar';
 import Error from '../common/error_404';
 import Loading from '../components/articleComponent/loading';
+import {useGlobalContext} from '../common/context';
 
 const BooksCollection = () => {
   const { id } = useParams();
+  const {apiKey} = useGlobalContext();
   const [title,setTitle] = useState('')
   const [books,setBooks] = useState([]);
   const [loading,setLoading] = useState(false)
@@ -21,7 +23,7 @@ const BooksCollection = () => {
     dataFilter.map(async (res) => {
       if(res.url===id){
         try {
-          const response = await axios.get(`https://www.googleapis.com/books/v1/volumes?q=${res.filter}&maxResults=10`);
+          const response = await axios.get(`https://www.googleapis.com/books/v1/volumes?q=${res.filter}&key=${apiKey}&maxResults=10`);
           setTitle(res.title);
           setBooks(response.data.items || []);
           setLoading(false);
@@ -33,7 +35,7 @@ const BooksCollection = () => {
         
       }
     })
-  },[id])
+  },[id,apiKey])
 
   useEffect(()=>{
     fetchBooks();
