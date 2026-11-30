@@ -56,9 +56,9 @@ const CardsGroup = () => {
         ) : (
           <div className="mt-3">
             {/* FREE-EBOOKS nuove uscite */}
-            <div className="d-flex justify-content-between align-items-center my-4">
-              <h2 className={SectionsScss['title']}><FaFire />{freeEbooks.title}</h2>
-              <Link to={`/books/collection/${freeEbooks.url}`}>
+            <div className="d-flex align-items-center my-4">
+              <h2 className={`${SectionsScss['title']} mb-0`}><FaFire />{freeEbooks.title}</h2>
+              <Link to={`/books/collection/${freeEbooks.url}`} className="ml-3 d-inline-flex align-items-center">
                 Vedi tutti <FaAngleRight />
               </Link>
             </div>
@@ -77,9 +77,9 @@ const CardsGroup = () => {
             
 
             {/* PAID-EBOOKS i più venduti */}
-            <div className="d-flex justify-content-between align-items-center my-4">
-              <h2 className={SectionsScss['title']}><FaDollarSign /> {paidEbooks.title}</h2>
-              <Link to={`/books/collection/${paidEbooks.url}`}>
+            <div className="d-flex align-items-center my-4">
+              <h2 className={`${SectionsScss['title']} mb-0`}><FaDollarSign /> {paidEbooks.title}</h2>
+              <Link to={`/books/collection/${paidEbooks.url}`} className="ml-3 d-inline-flex align-items-center">
                 Vedi tutti <FaAngleRight />
               </Link>
             </div>
