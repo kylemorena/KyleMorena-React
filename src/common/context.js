@@ -93,19 +93,21 @@ const AppProvider = ({ children }) => {
   //#region HANDLE WISHLIST
   const addWhish = (book) =>{
     const store = db.collection('users').doc(user.uid);
-    store.update({
+    // set+merge crea il documento se manca (update fallirebbe)
+    store.set({
       books: firebaseValue.arrayUnion(book)
-    }).then(()=>{
-      setWhishList([...whishList,book])
-    })
+    },{merge:true}).then(()=>{
+      setWhishList((list)=> list.some((line)=>line.id === book.id) ? list : [...list,book])
+    }).catch((err)=>console.log(err))
   }
   const removeWhish = (book) =>{
-    const store = db.collection('users').doc(user.uid);
-    store.update({
-      books: firebaseValue.arrayRemove(book.id)
-    })
     const newList = whishList.filter((line)=>line.id !== book.id)
     setWhishList(newList);
+    // arrayRemove richiede l'oggetto identico a quello salvato:
+    // riscriviamo la lista filtrata per id
+    db.collection('users').doc(user.uid)
+      .set({books: newList},{merge:true})
+      .catch((err)=>console.log(err))
   }
 
   //#endregion
@@ -116,12 +118,9 @@ const AppProvider = ({ children }) => {
       initApp.auth().onAuthStateChanged((user)=>{
         if(user){
           db.collection('users').doc(user.uid).get().then((res)=>{
-            if(res.data()){
-              setWhishList(res.data().books);
-            }else{
-              setWhishList([]);
-            };
-          })
+            const books = res.data() && res.data().books;
+            setWhishList(Array.isArray(books) ? books : []);
+          }).catch(()=>setWhishList([]))
           clearInputs('');
           setUser(user);
         }else{
