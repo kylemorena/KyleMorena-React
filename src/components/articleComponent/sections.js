@@ -24,12 +24,12 @@ const CardsGroup = () => {
       //get api data depending on filter from links
         switch(res.url){
           case 'newest':
-            setFreeEbooks({title:res.title,url:res.url,books:response.data.items});
+            setFreeEbooks({title:res.title,url:res.url,books:response.data.items || []});
             setLoading(false);
             setError(false);
             break;
           case 'best-sellers':
-            setPaidEbooks({title:res.title,url:res.url,books:response.data.items});
+            setPaidEbooks({title:res.title,url:res.url,books:response.data.items || []});
             setLoading(false);
             setError(false);
             break;
